@@ -69,3 +69,24 @@
     if (v === "sim") carregar();
   });
 })();
+
+// estrelas: uma de cada vez em lugar aleatório, e de tempos em tempos uma cadente
+(function () {
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function criar(classe, x, y, tamanho) {
+    var e = document.createElement('span');
+    e.className = classe;
+    e.setAttribute('aria-hidden', 'true');
+    e.style.left = x + 'vw';
+    e.style.top = y + 'vh';
+    if (tamanho) e.style.setProperty('--t', tamanho + 'px');
+    e.addEventListener('animationend', function () { e.remove(); });
+    document.body.appendChild(e);
+  }
+  setInterval(function () {
+    if (!document.hidden) criar('estrela', Math.random() * 94, Math.random() * 94, 8 + Math.random() * 14);
+  }, 900);
+  setInterval(function () {
+    if (!document.hidden && !calmo.matches) criar('cadente', Math.random() * 50, Math.random() * 45);
+  }, 7000);
+})();
