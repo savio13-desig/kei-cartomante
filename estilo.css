@@ -1,0 +1,79 @@
+:root{
+  --noite:#0d0506;
+  --vinho:#2a0a10;
+  --cobre:#e8b98a;
+  --ouro:#f6d3a6;
+  --texto:#f3e3d0;
+  --suave:#cbae95;
+  --linha:rgba(232,185,138,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(120% 60% at 0% 40%,var(--vinho),transparent 60%),
+             radial-gradient(120% 60% at 100% 75%,var(--vinho),transparent 60%),var(--noite);
+  color:var(--texto);
+  font:400 1.1875rem/1.55 "EB Garamond",Garamond,"Times New Roman",serif;
+  overflow-x:hidden;
+}
+main,footer,.privacidade{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--ouro)}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+.pular{position:absolute;left:-999px;background:var(--noite);padding:.75rem 1rem;z-index:3}
+.pular:focus{left:1rem;top:1rem}
+
+.abertura{display:grid;gap:.5rem;justify-items:center;text-align:center;padding:1.5rem 0 3rem}
+/* as artes vêm do folheto: a máscara dissolve as bordas do recorte no fundo */
+.cartas,h1 img{display:block;height:auto;mix-blend-mode:screen}
+.cartas{width:min(100%,26rem);-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent);mask-image:radial-gradient(closest-side,#000 76%,transparent)}
+h1{font-weight:400}
+h1 img{width:min(100%,22rem);margin:0 auto;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
+h1 span{display:block;margin-top:-.25rem;padding-left:.5em;text-transform:uppercase;letter-spacing:.5em;font-size:1.25rem;color:var(--ouro)}
+.frase{font-style:italic;font-size:1.4rem;margin:1.25rem 0;padding:1rem 0;border-block:1px solid var(--linha)}
+.chamada{color:var(--suave);margin-bottom:1rem}
+.botao{display:inline-block;padding:.85rem 2rem;border-radius:3rem;background:linear-gradient(180deg,var(--ouro),#c98f5f);color:#21090c;font-weight:500;text-decoration:none}
+.botao:hover{filter:brightness(1.08)}
+
+section{padding:3rem 0;max-width:46rem;margin:0 auto}
+h2{font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);color:var(--ouro);line-height:1.15;text-align:center}
+.apoio{text-align:center;color:var(--suave);margin-top:.5rem}
+
+.tabela{list-style:none;margin-top:1.75rem}
+.tabela li{border-bottom:1px solid var(--linha)}
+.tabela a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:1rem;padding:1.1rem .25rem;text-decoration:none;color:var(--texto)}
+.tabela a:hover{background:rgba(232,185,138,.07)}
+.nome{font-size:1.5rem;color:var(--ouro);line-height:1.2}
+.desc{grid-column:1;color:var(--suave);font-size:1.05rem}
+.desc em{display:block;color:var(--cobre)}
+.preco{grid-column:2;grid-row:1/span 2;border:1px solid var(--cobre);border-radius:2rem;padding:.3rem .9rem;white-space:nowrap;font-variant-numeric:lining-nums;color:var(--ouro)}
+
+.passos{list-style:none;counter-reset:p;margin-top:1.75rem}
+.passos li{counter-increment:p;display:grid;grid-template-columns:3rem 1fr;align-items:baseline;padding:.6rem 0}
+.passos li::before{content:counter(p,upper-roman);color:var(--cobre);font-size:1.6rem;grid-row:span 2}
+.passos strong{font-weight:500;color:var(--ouro)}
+
+details{border-bottom:1px solid var(--linha);padding:1rem 0;margin-top:.25rem}
+summary{cursor:pointer;font-size:1.3rem;min-height:44px;align-content:center}
+details p{color:var(--suave);padding-top:.5rem}
+
+.fecho{text-align:center}
+.numero{display:inline-block;margin-top:1.25rem;padding:.6rem 2rem;border:1px solid var(--cobre);border-radius:3rem;font-style:italic;font-size:clamp(2rem,8vw,2.8rem);text-decoration:none;font-variant-numeric:lining-nums}
+.luas{margin-top:2rem;color:var(--cobre);letter-spacing:.6em}
+
+footer{border-top:1px solid var(--linha);padding-top:1.5rem;padding-bottom:7rem;text-align:center;font-size:1rem;color:var(--suave)}
+footer p+p{margin-top:.25rem}
+footer a{display:inline-block;padding:.6rem 1rem}
+
+#consentimento{position:fixed;inset:auto .75rem .75rem;max-width:34rem;margin:0 auto;background:var(--vinho);border:1px solid var(--linha);border-radius:.75rem;padding:1rem;display:flex;flex-wrap:wrap;gap:.75rem;z-index:2;font-size:1rem}
+#consentimento[hidden]{display:none}
+#consentimento p{flex:1 1 100%}
+#consentimento button{flex:1;min-height:44px;font:inherit;background:none;color:var(--ouro);border:1px solid var(--cobre);border-radius:2rem;cursor:pointer}
+
+.privacidade{max-width:42rem;padding-top:2rem;padding-bottom:3rem}
+.privacidade h1{font-size:2.2rem;color:var(--ouro)}
+.privacidade h2{text-align:left;font-size:1.5rem;margin:1.75rem 0 .5rem}
+
+@media (min-width:52rem){
+  .abertura{grid-template-columns:1fr 1fr;align-items:center;min-height:90vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
