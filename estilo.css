@@ -47,6 +47,19 @@ h2{font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);color:var(--ouro);line-hei
 .desc em{display:block;color:var(--cobre)}
 .preco{grid-column:2;grid-row:1/span 2;border:1px solid var(--cobre);border-radius:2rem;padding:.3rem .9rem;white-space:nowrap;font-variant-numeric:lining-nums;color:var(--ouro)}
 
+#pedido{scroll-margin-top:1rem}
+form{display:grid;gap:.4rem;margin-top:1.5rem}
+label{color:var(--ouro);margin-top:.75rem}
+label small{color:var(--suave);font-size:.9rem}
+input,select,textarea{font:inherit;width:100%;min-height:48px;padding:.6rem .8rem;color:var(--texto);background:var(--noite);border:1px solid rgba(232,185,138,.65);border-radius:.4rem}
+textarea{resize:vertical}
+.exemplos{border:0;margin-top:1rem}
+.exemplos legend{color:var(--suave)}
+.exemplos p{color:var(--cobre);margin:.75rem 0 .25rem}
+.exemplos button{display:block;width:100%;min-height:44px;text-align:left;font:italic 1.1rem/1.4 "EB Garamond",Garamond,serif;color:var(--texto);background:none;border:0;border-bottom:1px solid var(--linha);padding:.6rem .25rem;cursor:pointer}
+.exemplos button:hover{background:rgba(232,185,138,.07)}
+form .botao{font:500 1.2rem "EB Garamond",Garamond,serif;border:0;cursor:pointer;margin-top:1.25rem;justify-self:center}
+
 .passos{list-style:none;counter-reset:p;margin-top:1.75rem}
 .passos li{counter-increment:p;display:grid;grid-template-columns:3rem 1fr;align-items:baseline;padding:.6rem 0}
 .passos li::before{content:counter(p,upper-roman);color:var(--cobre);font-size:1.6rem;grid-row:span 2}

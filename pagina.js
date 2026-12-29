@@ -1,11 +1,40 @@
 (function () {
+  function converter() {
+    if (window.gtag && ADS.rotulo) gtag("event", "conversion", { send_to: ADS.id + "/" + ADS.rotulo });
+  }
+
+  var form = document.getElementById("formulario");
+  var nome = document.getElementById("f-nome");
+  var leitura = document.getElementById("f-leitura");
+  var pergunta = document.getElementById("f-pergunta");
+
+  document.querySelectorAll("a[data-leitura]").forEach(function (a) {
+    a.addEventListener("click", function () { leitura.value = a.dataset.leitura; });
+  });
+
+  document.querySelectorAll("[data-tema]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      leitura.value = b.dataset.tema;
+      pergunta.value = b.textContent;
+      pergunta.focus();
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = nome.value.trim(), p = pergunta.value.trim();
+    var msg = "Oi, Kei!" + (n ? " Aqui é " + n + "." : "") +
+      (leitura.value ? " Quero a leitura: " + leitura.value + "." : " Quero ajuda para escolher a leitura.") +
+      (p ? "\nMinha pergunta: " + p : "");
+    converter();
+    window.open("https://wa.me/5511999395714?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+
   document.querySelectorAll("a[data-wpp]").forEach(function (a) {
     a.href = "https://wa.me/5511999395714?text=" + encodeURIComponent(a.dataset.wpp);
     a.target = "_blank";
     a.rel = "noopener";
-    a.addEventListener("click", function () {
-      if (window.gtag && ADS.rotulo) gtag("event", "conversion", { send_to: ADS.id + "/" + ADS.rotulo });
-    });
+    a.addEventListener("click", converter);
   });
 
   if (!ADS.id) return;

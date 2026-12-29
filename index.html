@@ -34,34 +34,71 @@
 
   <section aria-labelledby="t-valores">
     <h2 id="t-valores">Escolha a sua leitura</h2>
-    <p class="apoio">Toque em uma opção e o WhatsApp abre com o pedido já escrito.</p>
+    <p class="apoio">Toque em uma opção para montar o seu pedido.</p>
     <ul class="tabela">
-      <li><a data-wpp="Oi, Kei! Quero a Pergunta Objetiva (R$ 10,00)." href="https://wa.me/5511999395714">
+      <li><a data-leitura="Pergunta Objetiva (R$ 10,00)" href="#pedido">
         <span class="nome">Pergunta Objetiva</span><span class="preco">R$ 10,00</span>
         <span class="desc">Uma pergunta, resposta direta.</span></a></li>
-      <li><a data-wpp="Oi, Kei! Quero o Combo de 3 Perguntas (R$ 25,00)." href="https://wa.me/5511999395714">
+      <li><a data-leitura="Combo 3 Perguntas (R$ 25,00)" href="#pedido">
         <span class="nome">Combo 3 Perguntas</span><span class="preco">R$ 25,00</span>
         <span class="desc">Três perguntas sobre o que desejar. <em>R$ 5,00 a menos que três avulsas.</em></span></a></li>
-      <li><a data-wpp="Oi, Kei! Quero a leitura de Vida Amorosa (R$ 30,00)." href="https://wa.me/5511999395714">
+      <li><a data-leitura="Vida Amorosa (R$ 30,00)" href="#pedido">
         <span class="nome">Vida Amorosa</span><span class="preco">R$ 30,00</span>
         <span class="desc">Sentimentos, intenções e caminhos.</span></a></li>
-      <li><a data-wpp="Oi, Kei! Quero a leitura de Trabalho e Financeiro (R$ 30,00)." href="https://wa.me/5511999395714">
+      <li><a data-leitura="Trabalho e Financeiro (R$ 30,00)" href="#pedido">
         <span class="nome">Trabalho e Financeiro</span><span class="preco">R$ 30,00</span>
         <span class="desc">Oportunidades, desafios e caminhos profissionais.</span></a></li>
-      <li><a data-wpp="Oi, Kei! Quero a Leitura Geral (R$ 40,00)." href="https://wa.me/5511999395714">
+      <li><a data-leitura="Leitura Geral (R$ 40,00)" href="#pedido">
         <span class="nome">Leitura Geral</span><span class="preco">R$ 40,00</span>
         <span class="desc">Panorama das principais áreas da sua vida.</span></a></li>
-      <li><a data-wpp="Oi, Kei! Quero a Consulta Completa (R$ 60,00)." href="https://wa.me/5511999395714">
+      <li><a data-leitura="Consulta Completa (R$ 60,00)" href="#pedido">
         <span class="nome">Consulta Completa</span><span class="preco">R$ 60,00</span>
         <span class="desc">Atendimento aprofundado, com mais perguntas.</span></a></li>
     </ul>
   </section>
 
+  <section id="pedido" aria-labelledby="t-pedido">
+    <h2 id="t-pedido">Monte o seu pedido</h2>
+    <p class="apoio">A mensagem vai pronta para o WhatsApp. Você confere antes de enviar.</p>
+
+    <form id="formulario" action="https://wa.me/5511999395714" target="_blank">
+      <label for="f-nome">Seu nome</label>
+      <input id="f-nome" type="text" autocomplete="given-name" maxlength="60">
+
+      <label for="f-leitura">Leitura</label>
+      <select id="f-leitura">
+        <option value="">Quero ajuda para escolher</option>
+        <option value="Pergunta Objetiva (R$ 10,00)">Pergunta Objetiva, R$ 10,00</option>
+        <option value="Combo 3 Perguntas (R$ 25,00)">Combo 3 Perguntas, R$ 25,00</option>
+        <option value="Vida Amorosa (R$ 30,00)">Vida Amorosa, R$ 30,00</option>
+        <option value="Trabalho e Financeiro (R$ 30,00)">Trabalho e Financeiro, R$ 30,00</option>
+        <option value="Leitura Geral (R$ 40,00)">Leitura Geral, R$ 40,00</option>
+        <option value="Consulta Completa (R$ 60,00)">Consulta Completa, R$ 60,00</option>
+      </select>
+
+      <label for="f-pergunta">Sua pergunta ou assunto <small>(se quiser adiantar)</small></label>
+      <textarea id="f-pergunta" name="text" rows="3" maxlength="500"></textarea>
+
+      <fieldset class="exemplos">
+        <legend>Sem ideia de como perguntar? Toque em um exemplo</legend>
+        <p>Amor</p>
+        <button type="button" data-tema="Vida Amorosa (R$ 30,00)">O que preciso entender sobre essa relação agora?</button>
+        <button type="button" data-tema="Vida Amorosa (R$ 30,00)">Que caminhos se mostram na minha vida amorosa?</button>
+        <p>Trabalho e dinheiro</p>
+        <button type="button" data-tema="Trabalho e Financeiro (R$ 30,00)">O que preciso observar antes de mudar de trabalho?</button>
+        <button type="button" data-tema="Trabalho e Financeiro (R$ 30,00)">O que está travando a minha vida financeira?</button>
+      </fieldset>
+
+      <button type="submit" class="botao">Abrir no WhatsApp</button>
+    </form>
+  </section>
+
   <section aria-labelledby="t-como">
     <h2 id="t-como">Como agendar</h2>
     <ol class="passos">
-      <li><strong>Escolha a leitura</strong> na lista acima.</li>
-      <li><strong>Envie a mensagem</strong> que o WhatsApp já abre preenchida.</li>
+      <li><strong>Escolha a leitura</strong> na lista de valores.</li>
+      <li><strong>Escreva seu nome</strong> e, se quiser, a sua pergunta.</li>
+      <li><strong>Abra o WhatsApp</strong>, confira a mensagem e envie.</li>
       <li><strong>Combine com a Kei</strong> o horário e a forma de pagamento.</li>
     </ol>
   </section>
